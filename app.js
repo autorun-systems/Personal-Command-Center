@@ -932,12 +932,20 @@ $('#entryForm').onsubmit = event => {
         }
 
         const record = {
-            id: editId || makeId(),
-            title,
-            description: form.get('description').trim(),
-            due: form.get('due'),
-            status: form.get('status')
-        };
+             id: editId || makeId(),
+             title,
+             description: form.get('description').trim(),
+             due: form.get('due'),
+             status: form.get('status'),
+
+          // Preserve existing milestones when editing a goal
+          ...(formType === 'goals' && editId
+           ? {
+            milestones:
+                db.goals.find(x => x.id === editId)?.milestones || []
+           }
+        : {})
+       };
 
         if (editId) {
 
