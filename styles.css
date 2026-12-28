@@ -651,3 +651,140 @@ footer {
 
 }
 
+
+/* =====================================================
+   22. GOAL PROGRESS AND MILESTONE TRACKER
+===================================================== */
+
+.goal-card {
+    display: grid;
+    gap: 20px;
+}
+
+.goal-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.goal-header h3 {
+    margin: 0 0 8px;
+}
+
+.goal-header p {
+    margin: 0 0 6px;
+}
+
+.goal-progress,
+.milestone-section {
+    display: grid;
+    gap: 10px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px 0;
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    background: #303238;
+    border-radius: 20px;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.milestone-section {
+    border-top: 1px solid #303238;
+    padding-top: 15px;
+}
+
+.milestone-card {
+    background: #141619;
+    border: 1px solid #303238;
+    border-radius: 9px;
+    padding: 15px;
+    display: grid;
+    gap: 10px;
+}
+
+.milestone-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.milestone-header small {
+    display: block;
+    margin-top: 5px;
+}
+
+.checklist-section {
+    border-top: 1px solid #303238;
+    padding-top: 12px;
+    display: grid;
+    gap: 10px;
+}
+
+.checklist-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.checklist-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #292c31;
+}
+
+.checklist-item label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.checklist-item input {
+    accent-color: #f28a20;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.completed-task {
+    color: #777d85;
+    text-decoration: line-through;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 620px) {
+
+    .goal-header,
+    .milestone-header {
+        flex-direction: column;
+    }
+
+    .goal-header .item-actions,
+    .milestone-header .item-actions {
+        justify-content: flex-start;
+    }
+
+    .checklist-heading {
+        gap: 8px;
+    }
+
+}
+
