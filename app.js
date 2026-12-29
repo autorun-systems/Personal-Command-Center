@@ -1017,7 +1017,25 @@ $('#cancelBtn').onclick = close;
 function attachViewEvents() {
 
     const view = $('#view');
+      // Expand / Collapse Goals
 
+    view.querySelectorAll('[data-toggle-goal]').forEach(button => {
+
+        button.onclick = () => {
+
+            const goalId = button.dataset.toggleGoal;
+
+            if (expandedGoalIds.has(goalId)) {
+                expandedGoalIds.delete(goalId);
+            } else {
+                expandedGoalIds.add(goalId);
+            }
+
+            render();
+
+        };
+
+    });
 
     // Add milestone
 
