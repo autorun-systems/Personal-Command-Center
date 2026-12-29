@@ -193,6 +193,7 @@ function renderGoal(goal) {
 
     const milestones = goal.milestones || [];
     const goalProgress = getGoalProgress(goal);
+    const isExpanded = expandedGoalIds.has(goal.id);
 
     const goalStatus =
         goalProgress === 100 && milestones.length > 0
@@ -202,33 +203,54 @@ function renderGoal(goal) {
                 : goal.status || 'Planned';
 
     return `
-        <article class="panel goal-card">
+        <article class="panel goal-card ${isExpanded ? 'expanded' : ''}">
 
-            <!-- GOAL HEADER -->
+            <div class="goal-summary">
 
-            <div class="goal-header">
+                <button
+                    type="button"
+                    class="goal-toggle"
+                    data-toggle-goal="${goal.id}"
+                    aria-expanded="${isExpanded}"
+                >
 
-                <div>
-                    <h3>${esc(goal.title)}</h3>
+                    <span class="goal-chevron">
+                        ${isExpanded ? '⌄' : '›'}
+                    </span>
 
-                    <p class="muted">
-                        ${esc(goal.description || '')}
-                    </p>
+                    <span class="goal-summary-content">
 
-                    <small class="muted">
-                        ${goal.due ? 'Target: ' + fmt(goal.due) : ''}
-                    </small>
-                </div>
+                        <strong>${esc(goal.title)}</strong>
 
-                <div class="item-actions">
+                        <small>
+                            ${esc(goal.description || 'No description')}
+                        </small>
 
-                    <span class="tag">${goalStatus}</span>
+                        <span class="goal-summary-meta">
+                            ${goalStatus}
+                            · ${milestones.length} milestone(s)
+                            ${goal.due ? ' · Target: ' + fmt(goal.due) : ''}
+                        </span>
 
-                    <button data-edit="goals:${goal.id}" title="Edit goal">
+                    </span>
+
+                    <span class="goal-summary-progress">
+                        ${goalProgress}%
+                    </span>
+
+                </button>
+
+                <div class="item-actions goal-actions">
+
+                    <button
+                        data-edit="goals:${goal.id}"
+                        title="Edit goal">
                         ✎
                     </button>
 
-                    <button data-delete="goals:${goal.id}" title="Delete goal">
+                    <button
+                        data-delete="goals:${goal.id}"
+                        title="Delete goal">
                         ×
                     </button>
 
@@ -236,50 +258,48 @@ function renderGoal(goal) {
 
             </div>
 
+            ${isExpanded ? `
 
-            <!-- OVERALL GOAL PROGRESS -->
+                <div class="goal-details">
 
-            <div class="goal-progress">
+                    <div class="goal-progress">
 
-                <div class="progress-heading">
-                    <b>Overall Progress</b>
-                    <strong>${goalProgress}%</strong>
+                        <div class="progress-heading">
+                            <b>Overall Progress</b>
+                            <strong>${goalProgress}%</strong>
+                        </div>
+
+                        ${progressBar(goalProgress, '#16a36a')}
+
+                    </div>
+
+                    <div class="milestone-section">
+
+                        <div class="toolbar">
+
+                            <h3>Milestones</h3>
+
+                            <button
+                                class="outline"
+                                data-add-milestone="${goal.id}">
+                                + Add milestone
+                            </button>
+
+                        </div>
+
+                        ${
+                            milestones.length
+                                ? milestones.map(milestone =>
+                                    renderMilestone(goal, milestone)
+                                ).join('')
+                                : empty('No milestones yet. Add your first milestone.')
+                        }
+
+                    </div>
+
                 </div>
 
-                ${progressBar(goalProgress, '#16a36a')}
-
-                <small class="muted">
-                    ${milestones.length} milestone(s)
-                </small>
-
-            </div>
-
-
-            <!-- MILESTONE SECTION -->
-
-            <div class="milestone-section">
-
-                <div class="toolbar">
-
-                    <h3>Milestones</h3>
-
-                    <button
-                        class="outline"
-                        data-add-milestone="${goal.id}">
-                        + Add milestone
-                    </button>
-
-                </div>
-
-                ${
-                    milestones.length
-                        ? milestones.map(milestone =>
-                            renderMilestone(goal, milestone)
-                        ).join('')
-                        : empty('No milestones yet. Add your first milestone.')
-                }
-
-            </div>
+            ` : ''}
 
         </article>
     `;
