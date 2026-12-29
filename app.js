@@ -621,46 +621,209 @@ function render() {
        ROADMAP
     ----------------------------------------------- */
 
-    else if (current === 'roadmap') {
+   else if (current === 'roadmap') {
 
-        $('#view').innerHTML = `
+    $('#view').innerHTML = `
 
-            <div class="panel">
+        <div class="panel roadmap-panel">
 
-                <div class="eyebrow">STRATEGIC HORIZON</div>
+            <div class="eyebrow">STRATEGIC HORIZON</div>
 
-                <h2>2027 + 3–5 years</h2>
+            <h2>2027 + 3–5 years</h2>
 
-                <p class="muted">
-                    Use this roadmap to organize annual priorities.
-                    These are planning periods, not pre-filled commitments.
-                </p>
+            <p class="muted">
+                Organize your annual priorities, define your direction,
+                and keep track of your long-term plans.
+            </p>
 
-                <div class="list">
+            <div class="roadmap-list">
 
-                    ${
-                        [
-                            '2027 · Foundation and execution',
-                            '2028 · Development and expansion',
-                            '2029 · Consolidation and growth',
-                            '2030–2031 · Long-term direction'
-                        ].map((text, index) => `
-                            <div class="item">
-                                <b>${text}</b>
-                                <span class="tag">
-                                    ${index === 0 ? 'Current planning year' : 'Future horizon'}
-                                </span>
+                ${roadmapData.map((year, index) => `
+
+                    <details class="roadmap-year"
+                        ${index === 0 ? 'open' : ''}>
+
+                        <summary class="roadmap-summary">
+
+                            <b>${esc(year.title)}</b>
+
+                            <span class="tag">
+                                ${esc(year.label)}
+                            </span>
+
+                        </summary>
+
+                        <div class="roadmap-content">
+
+                            <div class="roadmap-section-title">
+                                Strategic Direction
                             </div>
-                        `).join('')
-                    }
 
-                </div>
+                            <p class="muted roadmap-description">
+                                ${esc(year.description)}
+                            </p>
+
+                            <div class="roadmap-heading">
+
+                                <b>Annual Priorities</b>
+
+                                <button class="outline"
+                                    data-add-roadmap="${year.id}">
+                                    + Add priority
+                                </button>
+
+                            </div>
+
+                            <div class="roadmap-priorities">
+
+                                ${year.priorities.map((priority, i) => `
+
+                                    <div class="roadmap-priority">
+
+                                        <span>
+                                            ${esc(priority)}
+                                        </span>
+
+                                        <div class="item-actions">
+
+                                            <button
+                                                data-edit-roadmap="${year.id}:${i}"
+                                                title="Edit priority">
+                                                ✎
+                                            </button>
+
+                                            <button
+                                                data-delete-roadmap="${year.id}:${i}"
+                                                title="Delete priority">
+                                                ×
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
+                                `).join('')}
+
+                            </div>
+
+                            <div class="roadmap-actions">
+
+                                <button class="outline"
+                                    data-edit-description="${year.id}">
+                                    Edit strategic direction
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </details>
+
+                `).join('')}
 
             </div>
 
-        `;
-    }
+        </div>
 
+    `;
+
+    const view = $('#view');
+
+    // Add priority
+    view.querySelectorAll('[data-add-roadmap]').forEach(button => {
+
+        button.onclick = () => {
+
+            const year = roadmapData.find(
+                x => x.id === button.dataset.addRoadmap
+            );
+
+            const value = prompt('Enter new priority:');
+
+            if (value && value.trim()) {
+
+                year.priorities.push(value.trim());
+
+                saveRoadmap();
+                render();
+            }
+        };
+
+    });
+
+    // Edit priority
+    view.querySelectorAll('[data-edit-roadmap]').forEach(button => {
+
+        button.onclick = () => {
+
+            const [yearId, index] =
+                button.dataset.editRoadmap.split(':');
+
+            const year = roadmapData.find(x => x.id === yearId);
+
+            const value = prompt(
+                'Edit priority:',
+                year.priorities[Number(index)]
+            );
+
+            if (value && value.trim()) {
+
+                year.priorities[Number(index)] = value.trim();
+
+                saveRoadmap();
+                render();
+            }
+        };
+
+    });
+
+    // Delete priority
+    view.querySelectorAll('[data-delete-roadmap]').forEach(button => {
+
+        button.onclick = () => {
+
+            const [yearId, index] =
+                button.dataset.deleteRoadmap.split(':');
+
+            const year = roadmapData.find(x => x.id === yearId);
+
+            if (confirm('Delete this priority?')) {
+
+                year.priorities.splice(Number(index), 1);
+
+                saveRoadmap();
+                render();
+            }
+        };
+
+    });
+
+    // Edit strategic direction
+    view.querySelectorAll('[data-edit-description]').forEach(button => {
+
+        button.onclick = () => {
+
+            const year = roadmapData.find(
+                x => x.id === button.dataset.editDescription
+            );
+
+            const value = prompt(
+                'Edit strategic direction:',
+                year.description
+            );
+
+            if (value !== null && value.trim()) {
+
+                year.description = value.trim();
+
+                saveRoadmap();
+                render();
+            }
+        };
+
+    });
+
+}
 
     /* -----------------------------------------------
        GOALS
