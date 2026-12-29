@@ -953,21 +953,24 @@ $('#entryForm').onsubmit = event => {
             return;
         }
 
-        const record = {
-             id: editId || makeId(),
-             title,
-             description: form.get('description').trim(),
-             due: form.get('due'),
-             status: form.get('status'),
+      const existingRecord = editId
+            ? db[formType].find(old => old.id === editId) || {}
+            : {};
 
-          // Preserve existing milestones when editing a goal
-          ...(formType === 'goals' && editId
-           ? {
-            milestones:
-                db.goals.find(x => x.id === editId)?.milestones || []
-           }
-        : {})
-       };
+        const record = {
+            ...existingRecord,
+            id: editId || makeId(),
+            title,
+            description: form.get('description').trim(),
+            due: form.get('due'),
+            status: form.get('status'),
+
+            ...(formType === 'goals'
+                ? {
+                    milestones: existingRecord.milestones || []
+                }
+                : {})
+        };
 
         if (editId) {
 
