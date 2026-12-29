@@ -954,3 +954,119 @@ footer {
     }
 }
 
+/* =====================================================
+   23. INTERACTIVE ROADMAP
+===================================================== */
+
+.roadmap-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.roadmap-year {
+    border: 1px solid var(--border, #303030);
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.015);
+}
+
+.roadmap-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.roadmap-summary::-webkit-details-marker {
+    display: none;
+}
+
+.roadmap-summary::after {
+    content: '+';
+    color: #f28a20;
+    font-size: 22px;
+    margin-left: auto;
+}
+
+.roadmap-year[open] .roadmap-summary::after {
+    content: '−';
+}
+
+.roadmap-summary b {
+    font-size: 15px;
+}
+
+.roadmap-content {
+    padding: 0 20px 22px;
+    border-top: 1px solid var(--border, #303030);
+}
+
+.roadmap-section-title {
+    color: #f28a20;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 20px;
+}
+
+.roadmap-description {
+    line-height: 1.7;
+    margin: 10px 0 22px;
+}
+
+.roadmap-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.roadmap-priorities {
+    display: grid;
+    gap: 8px;
+}
+
+.roadmap-priority {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border, #303030);
+    border-radius: 9px;
+}
+
+.roadmap-priority > span {
+    line-height: 1.5;
+}
+
+.roadmap-actions {
+    margin-top: 18px;
+}
+
+.roadmap-summary:hover {
+    background: rgba(242,138,32,0.05);
+}
+
+@media (max-width: 600px) {
+
+    .roadmap-summary {
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    .roadmap-content {
+        padding: 0 15px 18px;
+    }
+
+    .roadmap-priority {
+        align-items: flex-start;
+    }
+
+}
