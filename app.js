@@ -42,6 +42,81 @@ db.goals = db.goals.map(goal => ({
 db.projects = db.projects || [];
 db.tasks = db.tasks || [];
 
+const ROADMAP_KEY = 'autorun_pcc_roadmap_v1';
+
+const defaultRoadmap = [
+    {
+        id: '2027',
+        title: '2027 · Foundation and execution',
+        label: 'Current planning year',
+        description: 'Establish strong foundations and turn important plans into actual achievements.',
+        priorities: [
+            'Launch the official 5 Edge website.',
+            'Start Backward Incline Blower fabrication.',
+            'Establish air-conditioning brand partnerships.',
+            'Develop the initial integrated-builder product portfolio.',
+            'Complete the TESDA feasibility study and present it to partners.',
+            'Establish a consistent PCC planning routine.'
+        ]
+    },
+    {
+        id: '2028',
+        title: '2028 · Development and expansion',
+        label: 'Future horizon',
+        description: 'Expand business capabilities, improve operational systems, and develop sustainable operations.',
+        priorities: [
+            'Expand blower fabrication capabilities.',
+            'Strengthen AC brand and supplier partnerships.',
+            'Expand 5 Edge project and product portfolio.',
+            'Proceed with TESDA implementation if approved.',
+            'Develop AUTORUN engineering automation solutions.'
+        ]
+    },
+    {
+        id: '2029',
+        title: '2029 · Consolidation and growth',
+        label: 'Future horizon',
+        description: 'Strengthen established businesses, improve profitability, and build a competitive market position.',
+        priorities: [
+            'Strengthen 5 Edge market presence.',
+            'Improve manufacturing and fabrication capabilities.',
+            'Expand MEP product distribution.',
+            'Strengthen TESDA operations, subject to implementation.',
+            'Develop long-term business and financial stability.'
+        ]
+    },
+    {
+        id: '2030-2031',
+        title: '2030–2031 · Long-term direction',
+        label: 'Future horizon',
+        description: 'Build sustainable businesses, develop leadership capabilities, and establish long-term security.',
+        priorities: [
+            'Develop 5 Edge into a diversified engineering company.',
+            'Explore larger manufacturing opportunities.',
+            'Expand AUTORUN technology solutions.',
+            'Strengthen leadership and organizational management.',
+            'Build long-term investments and financial assets.',
+            'Maintain a balanced family and personal life.'
+        ]
+    }
+];
+
+let roadmapData;
+
+try {
+    roadmapData = JSON.parse(
+        localStorage.getItem(ROADMAP_KEY)
+    ) || defaultRoadmap;
+} catch (error) {
+    roadmapData = defaultRoadmap;
+}
+
+function saveRoadmap() {
+    localStorage.setItem(
+        ROADMAP_KEY,
+        JSON.stringify(roadmapData)
+    );
+}
 
 /* =====================================================
    03. GENERAL HELPER FUNCTIONS
