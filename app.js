@@ -19,6 +19,9 @@ let db = JSON.parse(
 let current = 'overview';
 let editId = null;
 
+// Track expanded goals without changing saved database records
+let expandedGoalIds = new Set();
+
 let formType = null;
 let parentGoalId = null;
 let parentMilestoneId = null;
