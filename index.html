@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Basic Page Settings -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101114">
+
+    <!-- Page Title -->
+    <title>Personal Command Center</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <!-- =================================
+         SIDEBAR
+    ================================== -->
+    <aside class="sidebar">
+
+        <!-- Brand / Logo -->
+        <a class="brand" href="#">
+            <img
+                src="assets/autorun-logo.jpg"
+                alt="AUTORUN Logo"
+                class="brand-logo"
+            >
+
+            <span class="brand-text">
+        PERSONAL
+        <strong>COMMAND CENTER</strong>
+        <small>Powered by AUTORUN Systems</small>
+    </span>
+        </a>
+
+        <!-- Main Navigation -->
+        <nav id="nav">
+
+            <button class="nav active" data-view="overview">
+                ▦ <span>Overview</span>
+            </button>
+
+            <button class="nav" data-view="goals">
+                ◎ <span>Goals</span>
+            </button>
+
+            <button class="nav" data-view="projects">
+                ▤ <span>Projects</span>
+            </button>
+
+            <button class="nav" data-view="tasks">
+                ☑ <span>Tasks</span>
+            </button>
+
+            <button class="nav" data-view="roadmap">
+                ◷ <span>Roadmap</span>
+            </button>
+
+        </nav>
+
+        <!-- Personal Philosophy -->
+        <div class="side-note">
+
+            <b>STAND STRONG.</b>
+            <br>
+            STAY HUMBLE.
+
+            <small>Powered by AUTORUN Systems</small>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =================================
+         MAIN CONTENT
+    ================================== -->
+    <main class="main">
+
+        <!-- Header -->
+        <header class="header">
+
+            <div>
+                <div class="eyebrow">
+                    PERSONAL WORKSPACE
+                </div>
+
+                <h1 id="pageTitle">
+                    Overview
+                </h1>
+            </div>
+
+            <!-- Header Actions -->
+            <div class="header-right">
+
+                <span class="local-pill" id="syncStatus">
+                    ● LOCAL MODE
+                </span>
+
+                <button class="outline" id="accountBtn" type="button">Sign in / Sync</button>
+
+                <button class="outline" id="exportBtn">
+                    Export backup
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Dynamic Page Content -->
+        <section id="accountPanel" class="account-panel hidden" aria-live="polite">
+            <div class="account-panel-head">
+                <div>
+                    <strong id="accountHeading">Cloud synchronization</strong>
+                    <p id="accountMessage">Sign in to sync your command center across devices.</p>
+                </div>
+                <button type="button" class="x" id="closeAccountPanel" aria-label="Close">×</button>
+            </div>
+            <form id="authForm" class="auth-form">
+                <label class="auth-field">Email
+                    <input type="email" id="authEmail" autocomplete="email" required placeholder="you@example.com">
+                </label>
+                <label class="auth-field">Password
+                    <input type="password" id="authPassword" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters">
+                </label>
+                <div class="auth-actions">
+                    <button class="primary" type="submit" id="signInBtn">Sign in</button>
+                    <button class="outline" type="button" id="signUpBtn">Create account</button>
+                    <button class="outline hidden" type="button" id="signOutBtn">Sign out</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="view" class="view">
+        </section>
+
+
+        <!-- Footer -->
+        <footer>
+            Personal Command Center ·
+            Powered by AUTORUN Systems ·
+            Your data is saved locally and synced to your private cloud account when signed in.
+        </footer>
+
+    </main>
+
+
+    <!-- =================================
+         MODAL / FORM
+    ================================== -->
+    <div id="modal" class="modal hidden">
+
+        <form id="entryForm" class="dialog">
+
+            <!-- Modal Header -->
+            <div class="dialog-head">
+
+                <h2 id="formTitle">
+                    Add item
+                </h2>
+
+                <button
+                    type="button"
+                    class="x"
+                    id="closeModal">
+                    ×
+                </button>
+
+            </div>
+
+
+            <!-- Dynamic Form Fields -->
+            <div id="fields">
+            </div>
+
+
+            <!-- Modal Actions -->
+            <div class="dialog-actions">
+
+                <button
+                    type="button"
+                    class="outline"
+                    id="cancelBtn">
+                    Cancel
+                </button>
+
+                <button
+                    class="primary"
+                    type="submit">
+                    Save
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================== -->
+    <script src="app.js"></script>
+
+</body>
+</html>
